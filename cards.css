@@ -489,7 +489,12 @@
 .ph-picker {
   --drum-y: 0px;
   cursor: grab;
-  touch-action: none;
+  /* A swipe over the phone scrolls the page; on touch the drum turns after a short
+     hold or a tap on the number above/below (cards.js) */
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
   outline: none;
 }
 

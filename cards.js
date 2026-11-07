@@ -727,25 +727,53 @@
       return drum.getBoundingClientRect().height / drum.offsetHeight || 1; // the card may be zoomed
     }
 
-    drum.addEventListener('pointerdown', function (e) {
+    // Mouse and pen turn the drum at once. A finger first has to rest ~0.2s,
+    // otherwise the swipe is left to the page (scrolling past the phone); a quick
+    // tap on the number above or below steps the drum by one.
+    var HOLD = 220, holdTimer = 0, touchDown = null;
+    function begin(e) {
       turning = true;
       drum.classList.remove('is-settling');
       drum.classList.add('is-turning');
-      drum.setPointerCapture(e.pointerId);
+      try { drum.setPointerCapture(e.pointerId); } catch (err) {}
       startY = e.clientY;
       startOffset = offset;
+    }
+    function finish() {
+      clearTimeout(holdTimer);
+      if (!turning) return;
+      turning = false;
+      drum.classList.remove('is-turning');
+      settle();
+    }
+    drum.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'touch') { begin(e); return; }
+      touchDown = { x: e.clientX, y: e.clientY, t: Date.now(), target: e.target, moved: false };
+      clearTimeout(holdTimer);
+      holdTimer = setTimeout(function () { if (touchDown && !touchDown.moved) begin(e); }, HOLD);
     });
     drum.addEventListener('pointermove', function (e) {
-      if (turning) move(startOffset + (e.clientY - startY) / scale());
+      if (turning) { move(startOffset + (e.clientY - startY) / scale()); return; }
+      if (touchDown && Math.hypot(e.clientX - touchDown.x, e.clientY - touchDown.y) > 6) {
+        touchDown.moved = true; // a swipe: let the page scroll
+        clearTimeout(holdTimer);
+      }
     });
-    ['pointerup', 'pointercancel'].forEach(function (type) {
-      drum.addEventListener(type, function () {
-        if (!turning) return;
-        turning = false;
-        drum.classList.remove('is-turning');
-        settle();
-      });
+    // Once the drum has the finger, the page must not scroll under it
+    drum.addEventListener('touchmove', function (e) {
+      if (turning && e.cancelable) e.preventDefault();
+    }, { passive: false });
+    drum.addEventListener('pointerup', function (e) {
+      var tap = !turning && touchDown && !touchDown.moved && Date.now() - touchDown.t < HOLD;
+      var target = touchDown && touchDown.target;
+      touchDown = null;
+      finish();
+      if (tap) {
+        if (above.contains(target)) step(1);
+        else if (below.contains(target)) step(-1);
+      }
     });
+    drum.addEventListener('pointercancel', function () { touchDown = null; finish(); });
     // Wheel / trackpad: scrolling down turns to smaller numbers
     drum.addEventListener('wheel', function (e) {
       e.preventDefault();
@@ -758,13 +786,16 @@
       var d = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[e.key];
       if (!d) return;
       e.preventDefault();
+      step(d);
+    });
+    function step(d) {
       value = Math.max(MIN, Math.min(MAX, value + d * BY));
       show();
       // a small nudge so the change reads as the drum turning
       drum.classList.remove('is-settling');
       drum.style.setProperty('--drum-y', -d * STEP * 0.35 + 'px');
       requestAnimationFrame(function () { requestAnimationFrame(settle); });
-    });
+    }
   })();
 
   // ---------- Workouts streak: + adds a day and repaints the card ----------

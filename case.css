@@ -887,6 +887,18 @@ html.case-open {
 
 /* Phones and narrow tablets: the two screens go one under the other, full size */
 @media (max-width: 700px) {
+  /* Text 1.5× the stepped-down size (up to the desktop 16px); the lines wrap
+     to the screen instead of keeping the desktop breaks */
+  .case__text--lines,
+  .case__text--narrow.case__text--lines {
+    white-space: normal;
+    font-size: min(16px, calc((100vw - 56px) * 24 / 505));
+  }
+
+  .case__text--lines br {
+    display: none;
+  }
+
   .case__pair {
     width: 272px;
     height: auto;

@@ -1,6 +1,6 @@
 <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24.9763" height="24.9763" viewBox="0 0 24.9763 24.9763" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g id="Ava" filter="url(#filter0_d_0_227)">
-<rect x="2.49763" width="19.981" height="19.981" rx="9.99052" fill="white" shape-rendering="crispEdges"/>
+<g id="Ava">
+<rect x="2.49763" width="19.981" height="19.981" rx="9.99052" fill="white"/>
 <g id="Subtract">
 <path d="M9.36614 7.18074H11.8638V8.49989L13.1126 8.08298V7.18074H15.6102V5.93192H9.36614V7.18074Z" fill="black"/>
 <path d="M10.8124 11.5195L11.8638 11.1691V14.0492H13.1126V10.7528L14.1639 10.4024V9.086L10.8124 10.2032V11.5195Z" fill="black"/>

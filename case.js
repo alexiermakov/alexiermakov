@@ -35,10 +35,22 @@
   // and then needs no shrinking.
   function fit() {
     var room = panel.clientWidth - 32;
+    // Scaled with `scale`, not `zoom`: WebKit (Safari, Arc on iPhone) zooms text and
+    // container units inside differently, which broke the reward badge. `scale`
+    // leaves the layout box alone, so the margins are set to match by hand.
     dialog.querySelectorAll('.case__fit').forEach(function (block) {
-      block.style.zoom = '';
+      block.style.scale = '';
+      block.style.margin = '';
       var w = block.offsetWidth;
-      if (w > room) block.style.zoom = room / w;
+      if (w <= room) return;
+      var k = room / w, h = block.offsetHeight;
+      var cs = getComputedStyle(block);
+      var mt = parseFloat(cs.marginTop) || 0;
+      var mb = parseFloat(cs.marginBottom) || 0;
+      var side = (block.parentNode.clientWidth - w) / 2;
+      block.style.transformOrigin = '50% 0';
+      block.style.scale = String(k);
+      block.style.margin = (mt * k) + 'px ' + side + 'px ' + (mb * k - h * (1 - k)) + 'px';
     });
   }
 
