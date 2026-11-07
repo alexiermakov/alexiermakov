@@ -2283,14 +2283,51 @@
    lens: bent by the lens, a coloured edge splits into a teal stripe. (The exported
    base shelf drew a flat, straight edge here instead.) */
 .money__glass::before {
+  /* the green bottom is built in layers by .money__shelf; here only the top sheen
+     and the rim's own bottom line */
   background: linear-gradient(to bottom, rgba(255, 255, 255, 0.1), transparent 3px);
   /* soft band, then the rim catching light along the bottom — as a blurred inset
      shadow it follows the smoothed corners and fades up them (the rim ring above is
      a rectangle cut-out, which thickens at the corners and steps where they end) */
+  /* soft inward fade, not a crisp line: in Figma the bottom rim melts into the glass */
+  box-shadow: inset 0 -1.5px 3.5px -0.5px rgba(205, 242, 210, 0.3);
+}
+
+/* Money's bottom reflection, layered as in Figma (measured from its render, centre
+   column, from the top down):
+   - dark until ~37px above the bottom, then green rising softly
+   - a green peak about 10px above the bottom edge
+   - a lighter rim line at the very bottom
+   (Figma also has a darker olive band under the peak; drawn here it read as hard
+   dark stripes along the corners, so it's left out.)
+   The peak and the rim are inset shadows on a card-shaped layer,
+   so their boundaries follow the smoothed corners and rise along them, like the
+   curve in Figma. */
+/* No crisp specular dots at Money's bottom corners either */
+.money .money__glass::after {
+  background:
+    radial-gradient(46px 56px at 0 0, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.25) 45%, transparent 75%),
+    radial-gradient(46px 56px at 100% 0, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.25) 45%, transparent 75%),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.12), transparent 12%);
+  background-origin: border-box;
+  background-repeat: no-repeat;
+}
+
+.money__shelf {
+  inset: 0 0 3px; /* lifted 3px: a dark gap between the glow and the card's rim line */
+  border-radius: inherit;
   box-shadow:
-    inset 0 -17px 16px -7px rgba(88, 130, 66, 0.45),
-    inset 0 -6px 8px -4px rgba(150, 195, 120, 0.28),
-    inset 0 -1px 1.2px rgba(225, 240, 220, 0.45);
+    inset 0 -1.2px 1px rgba(56, 100, 58, 0.75),
+    inset 0 -13px 5px -2px rgba(34, 86, 54, 0.9);
+  /* the soft rise above the peak is a gradient: as a big blurred inset shadow it
+     climbed green up the card's sides, which Figma doesn't have */
+  background: linear-gradient(to top, rgba(30, 74, 46, 0.85), rgba(28, 66, 42, 0.5) 16px, rgba(22, 50, 32, 0.22) 26px, transparent 38px);
+  /* the glow's lower edge fades out over a few px instead of stopping sharply,
+     along the corners too (the blur) and across the bottom (the mask) */
+  filter: blur(1.2px);
+  -webkit-mask: linear-gradient(to top, transparent, #000 5px);
+  mask: linear-gradient(to top, transparent, #000 5px);
+  pointer-events: none;
 }
 
 .todo__glass { --edge-glow: rgba(230, 203, 127, 0.5); }
@@ -2658,6 +2695,98 @@
   --hairline: 0.779px;
 }
 
+/* ---------- To Do as thick glass (Figma GLASS; static, no animation) ----------
+   Built from how real glass reads (see the liquid-glass-logo skill's optics notes):
+   - a thick bevel: light gathered just inside the left, right and top edges
+   - a split rim: a warm outer line and a cool inner line, without tinting the content
+   - the bottom rim lit by the gold glow under it
+   - the inner face of the bevel, a few px inside the rim (kept off the text):
+     only its upper-left and lower-right arcs catch light, plus a caustic where
+     the light focuses along the bottom
+   Inset shadows with a negative spread carry each side's light round the smoothed
+   corners, which is what makes the edge read as one curved piece of glass. */
+.todo .todo__glass {
+  box-shadow:
+    0 0 0 var(--hairline) rgba(16, 16, 16, 0.8),
+    inset 0 0 0 0.6px rgba(255, 214, 170, 0.32),
+    inset 0 0 0 1.5px rgba(140, 200, 255, 0.06),
+    inset 0 1.2px 0.8px rgba(255, 255, 255, 0.42),
+    inset 8px 0 10px -7px rgba(255, 255, 255, 0.12),
+    inset -8px 0 10px -7px rgba(255, 255, 255, 0.08),
+    inset 0 11px 12px -10px rgba(255, 255, 255, 0.16),
+    inset 0 -15px 15px -9px rgba(230, 203, 127, 0.32),
+    inset 0 -1.2px 1px rgba(255, 236, 205, 0.55);
+}
+
+.todo__wall {
+  inset: 5px;
+  border-radius: 26px;
+  padding: 0.8px;
+  pointer-events: none;
+  background: conic-gradient(
+    transparent 0deg,
+    transparent 100deg,
+    rgba(255, 232, 190, 0.18) 135deg,
+    transparent 170deg,
+    transparent 280deg,
+    rgba(255, 255, 255, 0.22) 315deg,
+    transparent 350deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+/* Money gets the same glass, lit green from below instead of gold. It reuses the
+   inner-face arcs (.todo__wall), sized to its own corners. */
+.money .money__glass {
+  /* the warm rim line runs along the top and sides only: in Figma the bottom edge has
+     no crisp line, it melts inward (see .money__glass::before) */
+  box-shadow:
+    0 0 0 0.798px rgba(16, 16, 16, 0.8),
+    inset 0.6px 0 0 rgba(255, 214, 170, 0.32),
+    inset -0.6px 0 0 rgba(255, 214, 170, 0.32),
+    inset 0 0.6px 0 rgba(255, 214, 170, 0.32),
+    inset 0 0 0 1.5px rgba(140, 200, 255, 0.06),
+    inset 0 1.2px 0.8px rgba(255, 255, 255, 0.42),
+    inset 8px 0 10px -7px rgba(255, 255, 255, 0.12),
+    inset -8px 0 10px -7px rgba(255, 255, 255, 0.08),
+    inset 0 11px 12px -10px rgba(255, 255, 255, 0.16);
+}
+
+/* The caustic: light focused through the curved channel along the bottom wall */
+.todo__card::after {
+  content: "";
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  bottom: 14px;
+  height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 246, 225, 0.55), rgba(240, 210, 140, 0.18) 55%, transparent);
+  filter: blur(0.6px);
+  pointer-events: none;
+}
+
+/* The plates behind are glass too: solid grey bodies, a lit top edge, a dark lip */
+.todo .todo__plate {
+  opacity: 1;
+  box-shadow:
+    inset 0 0.8px 0.6px rgba(255, 255, 255, 0.5),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.35),
+    inset 6px 0 8px -6px rgba(255, 255, 255, 0.12),
+    inset -6px 0 8px -6px rgba(255, 255, 255, 0.1),
+    0 3px 8px rgba(0, 0, 0, 0.45);
+}
+
+.todo .todo__plate--mid {
+  background: linear-gradient(to bottom, #8a8a8e, #55555a 75%);
+}
+
+.todo .todo__plate--back {
+  background: linear-gradient(to bottom, #66666a, #3d3d41 75%);
+}
+
 .todo__name {
   left: 18.69px;
   top: 24.92px;
@@ -2694,6 +2823,7 @@
   .money__glass,
   .money__glass::before,
   .money__glass::after,
+  .money__shelf,
   .money__under {
     border-radius: 57.42px;
     corner-shape: superellipse(1.96);
@@ -2706,5 +2836,14 @@
   .todo__under {
     border-radius: 56.06px;
     corner-shape: superellipse(1.96);
+  }
+
+  .todo__wall {
+    border-radius: 47px;
+    corner-shape: superellipse(1.96);
+  }
+
+  .money__wall {
+    border-radius: 48px;
   }
 }
