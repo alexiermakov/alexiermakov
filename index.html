@@ -41,7 +41,8 @@
       setTimeout(function () { document.documentElement.classList.remove('reveal', 'reveal-go'); }, 6000);
     }
   </script>
-  <link rel="stylesheet" href="cards.css?v=91">
+  <link rel="stylesheet" href="cards.css?v=93">
+  <link rel="stylesheet" href="case.css?v=20">
 
   <script type="application/ld+json">
   {
@@ -141,6 +142,16 @@
             </div>
             <i class="ph-home"></i>
           </div>
+          <!-- Opens the focusapp case (Figma Desktop 2: 56px, 296/24 from the phone) -->
+          <button class="phone__case" type="button" aria-haspopup="dialog" aria-label="Открыть кейс focusapp">
+            <!-- Inline so the pupil and lid can move (case.js eyeLife); drawn from assets/case/eye.svg -->
+            <svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true">
+              <defs><clipPath id="eyeClip"><path class="eye__in" d="M13 28C13 28 19.94 19 28.5 19C37.06 19 44 28 44 28C44 28 37.06 37 28.5 37C19.94 37 13 28 13 28Z"/></clipPath></defs>
+              <rect width="56" height="56" rx="28" fill="#1C1C1C"/>
+              <g clip-path="url(#eyeClip)"><path class="eye__pupil" d="M28.8916 22.9131C28.9831 22.9131 29.0739 22.9157 29.1641 22.9209C28.5179 23.4943 28.1084 24.3289 28.1084 25.2607C28.1084 26.9896 29.5104 28.3916 31.2393 28.3916C32.1711 28.3916 33.0047 27.9812 33.5781 27.335C33.5833 27.4255 33.5869 27.5166 33.5869 27.6084C33.5869 30.2016 31.4848 32.3045 28.8916 32.3047C26.2983 32.3047 24.1953 30.2017 24.1953 27.6084C24.1955 25.0152 26.2984 22.9131 28.8916 22.9131Z" fill="#D9D9D9"/></g>
+              <path class="eye__lid" d="M13 28C13 28 19.94 19 28.5 19C37.06 19 44 28 44 28C44 28 37.06 37 28.5 37C19.94 37 13 28 13 28Z" stroke="#D9D9D9" stroke-width="2" stroke-linejoin="round" fill="none"/>
+            </svg>
+          </button>
         </div>
 
         <!-- Glass: a live prompt. Create floods the window red and summons the devil -->
@@ -343,6 +354,107 @@
       </div>
     </div>
   </main>
+
+  <!-- Case: focusapp. Opens from the phone card (case.js), Figma "Case 01" (75:2154) -->
+  <div class="case" id="case-focusapp" role="dialog" aria-modal="true" aria-labelledby="case-focusapp-title" hidden>
+    <article class="case__panel">
+      <button class="case__close" type="button" aria-label="Закрыть"><img src="assets/case/close.svg" alt=""></button>
+
+      <header class="case__head">
+        <p class="case__app">focusapp</p>
+        <h2 class="case__title" id="case-focusapp-title">Developed an app for focusing app</h2>
+        <p class="case__text case__text--lines">Developed the full design concept for a productivity and focus app —<br>from initial UX research to final UI implementation. Created key user<br>flows, wireframes, and high-fidelity layouts for all major screens.</p>
+      </header>
+
+      <!-- The home screen: a static copy of the phone card, made by case.js -->
+      <div class="case__block case__home" data-case-home></div>
+
+      <p class="case__text case__text--narrow case__text--lines">Designed a consistent, scalable UI kit and design system to<br>streamline the development process. Ensured a clean,<br>intuitive user experience with a strong visual hierarchy and<br>accessibility in mind.</p>
+
+      <!-- case.js swaps the picture for the inline SVG, to draw its dashed grid on arrival -->
+      <div class="case__block case__fit case__icons">
+        <img src="assets/case/icons-grid.svg" alt="Иконки таббара: главная, задачи, рейтинг, друзья">
+      </div>
+
+      <!-- Running focus timer over a particle stream that spreads from the centre (case.js) -->
+      <div class="case__block case__timer" role="timer" aria-label="Таймер фокус-сессии">
+        <canvas class="case__particles" aria-hidden="true"></canvas>
+        <div class="case__clock">
+          <span class="case__clock-total" data-elapsed>00:24:15</span>
+          <span class="case__clock-now" data-left><span>00</span><span>05</span><span>45</span><img src="assets/case/timer-pill.svg" alt=""></span>
+        </div>
+      </div>
+
+      <div class="case__block case__fit case__pair">
+        <!-- 02. Timer -->
+        <div class="cp" role="img" aria-label="Экран таймера">
+          <img class="cp__shadow" src="assets/case/iphone-shadow.png" alt="" loading="lazy">
+          <img class="cp__frame" src="assets/case/iphone-frame.png" alt="" loading="lazy">
+          <div class="cp__screen">
+            <canvas class="cp__particles" aria-hidden="true"></canvas>
+            <div class="cp__status"><span>9:41</span><img src="assets/case/status.svg" alt=""></div>
+            <div class="cp__nav">
+              <span class="cp__icon"><img src="assets/case/t-close.svg" alt=""></span>
+              <span class="cp__nav-title">Design App</span>
+              <img class="cp__info" src="assets/case/t-info.svg" alt="">
+            </div>
+            <div class="cp__strict"><img src="assets/case/t-alert.svg" alt=""><span>Strict mode on</span></div>
+            <div class="cp__clock">
+              <span class="cp__clock-total" data-elapsed>00:24:15</span>
+              <span class="cp__clock-now" data-left><span>00</span><small>:</small><span>05</span><small>:</small><span>45</span></span>
+            </div>
+            <div class="cp__badge">
+              <span class="cp__hex"><span class="rot"><img src="assets/case/t-hex.svg" alt=""></span><b>25</b></span>
+              <img class="cp__token" src="assets/case/t-token.svg" alt="">
+            </div>
+            <p class="cp__note">You’ll get for completing<br>this session.</p>
+            <div class="cp__sound">
+              <img src="assets/case/t-sound.svg" alt="">
+              <span>Forest Noise Soundscape for Focus</span>
+              <img class="cp__chev" src="assets/case/t-control.svg" alt="">
+            </div>
+            <i class="cp__home"></i>
+          </div>
+        </div>
+
+        <!-- 03. Completed -->
+        <div class="cp" role="img" aria-label="Экран завершённой сессии">
+          <img class="cp__shadow" src="assets/case/iphone-shadow.png" alt="" loading="lazy">
+          <img class="cp__frame" src="assets/case/iphone-frame.png" alt="" loading="lazy">
+          <div class="cp__screen cp__screen--done">
+            <div class="cp__status"><span>9:41</span><img src="assets/case/status.svg" alt=""></div>
+            <span class="cp__grid">
+              <span class="cp__grid-a"><span class="rot"><img src="assets/case/c-grid-a.svg" alt=""></span></span>
+              <span class="cp__grid-b"><img src="assets/case/c-grid-b.svg" alt=""></span>
+            </span>
+            <span class="cp__big-hex"><span class="rot"><img src="assets/case/c-hex.svg" alt=""></span></span>
+            <span class="cp__big-num">25</span>
+            <span class="cp__big-inner"><span class="rot"><img src="assets/case/c-hex-inner.svg" alt=""></span></span>
+            <img class="cp__big-token" src="assets/case/c-token.svg" alt="">
+            <div class="cp__congrats"><b>Congrats!</b><span>You’ve completing this session.</span></div>
+            <div class="cp__stat cp__stat--l"><span>Work session</span><b>25 min</b></div>
+            <div class="cp__stat cp__stat--r"><span>Today</span><b>1/8</b></div>
+            <span class="cp__btn cp__btn--fill">Work Again</span>
+            <span class="cp__btn">Claim</span>
+            <img class="cp__confetti" src="assets/case/confetti.svg" alt="">
+            <i class="cp__home"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="case__block case__fit case__reward" role="img" aria-label="Награда: 25 токенов">
+        <span class="case__reward-grid">
+          <span class="case__reward-a"><span class="rot"><img src="assets/case/reward-grid-a.svg" alt=""></span></span>
+          <span class="case__reward-b"><img src="assets/case/reward-grid-b.svg" alt=""></span>
+        </span>
+        <img class="case__reward-glow" src="assets/case/reward-hex-glow.svg" alt="">
+        <span class="case__reward-hex"><span class="rot"><img src="assets/case/reward-hex.svg" alt=""></span></span>
+        <span class="case__reward-inner"><span class="rot"><img src="assets/case/reward-hex-inner.svg" alt=""></span></span>
+        <span class="case__reward-num">25</span>
+        <img class="case__reward-token" src="assets/case/reward-token.svg" alt="">
+      </div>
+    </article>
+  </div>
   <script>
     // Email is assembled at runtime so scrapers don't find it in the HTML
     document.querySelectorAll('.email').forEach(function (a) {
@@ -353,6 +465,7 @@
     });
   </script>
   <script src="intro.js?v=1"></script>
+  <script src="case.js?v=17"></script>
   <script src="cards.js?v=29"></script>
   <script src="scroll.js?v=10"></script>
   <script src="glitch.js?v=9"></script>

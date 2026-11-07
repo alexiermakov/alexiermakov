@@ -123,6 +123,54 @@
   color: #fff;
 }
 
+/* The eye beside the phone opens the focusapp case (case.js) */
+.phone__case {
+  position: absolute;
+  z-index: 2;
+  left: 296px;
+  top: 24px;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.34, 1.7, 0.5, 1), box-shadow 0.3s ease-out;
+}
+
+.phone__case svg {
+  display: block;
+  overflow: visible;
+  width: 100%;
+  height: 100%;
+}
+
+.phone__case:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 0 1px rgba(217, 217, 217, 0.25), 0 0 18px rgba(255, 255, 255, 0.08);
+}
+
+.phone__case:active {
+  transform: scale(0.94);
+  transition-duration: 0.08s;
+}
+
+.phone__case:focus-visible {
+  outline: 1px solid rgba(217, 217, 217, 0.7);
+  outline-offset: 3px;
+}
+
+/* In the one-column layout there is no room to the right: the eye sits on the
+   phone's top-right corner */
+@media (max-width: 1023px) {
+  .phone__case {
+    left: auto;
+    right: -10px;
+    top: -14px;
+  }
+}
+
 .phone__shadow {
   position: absolute;
   left: 0;
