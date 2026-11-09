@@ -2900,3 +2900,53 @@
     border-radius: 48px;
   }
 }
+
+/* ---------- Opus: glass bow and iPad (Figma Desktop 10–12) ---------- */
+
+/* Hard light against the page, as in Figma: it needs .viewport's background behind it */
+.bow {
+  width: 534px;
+  height: 257px;
+  mix-blend-mode: hard-light;
+}
+
+.bow img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* The box is the device; the picture also holds its shadow, so it hangs past the box */
+.ipad {
+  width: 633.4px;
+  height: 488px;
+}
+
+.ipad img {
+  position: absolute;
+  left: -91.98px;
+  top: -73.26px;
+  width: 887.246px;
+  height: 706.511px;
+  max-width: none;
+}
+
+/* Photo card after the iPad (Figma Desktop 13) */
+.girl {
+  width: 453px;
+  height: 334px;
+  border-radius: 80px; /* cards.js turns this into Figma's 80% corner smoothing */
+  overflow: hidden;
+}
+
+.girl img {
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 1023px) {
+  .bow,
+  .ipad {
+    align-self: center;
+  }
+}

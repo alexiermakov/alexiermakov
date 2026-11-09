@@ -64,6 +64,7 @@ a:focus-visible {
   top: 0;
   height: 100vh;
   overflow: hidden;
+  background: var(--bg); /* the backdrop the bow's hard-light blend needs */
 }
 
 .stage {
