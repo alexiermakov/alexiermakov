@@ -33,13 +33,52 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400&family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@500&family=Wix+Madefor+Text:wght@500;600&family=Manrope:wght@500;600;700&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
   <link rel="preload" href="assets/fonts/lebowski-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v=9">
-  <script>
-    // Hide the first screen until intro.js plays its entrance (skipped for reduced motion);
-    // if the script never runs, the page shows itself after a few seconds anyway
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.documentElement.classList.add('reveal');
-      setTimeout(function () { document.documentElement.classList.remove('reveal', 'reveal-go'); }, 6000);
+  <style>
+    /* Preloader (loader.js). Inline so it paints before anything else; only with JS on */
+    .loader { display: none; }
+    .loading .loader {
+      display: flex;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      background: #060606;
+      transition: opacity 0.5s ease-out;
     }
+    .loader__num {
+      color: #d2d2d2;
+      font-family: "Geist", sans-serif;
+      font-weight: 400;
+      font-size: 64px;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      transition: opacity 0.4s ease-out, filter 0.4s ease-out;
+    }
+    .loader-font .loader__num { opacity: 0; } /* until Geist arrives, so the digits don't swap fonts */
+    .loading.loader-out .loader { opacity: 0; pointer-events: none; }
+    .loading.loader-out .loader__num { filter: blur(8px); }
+    /* The scene stays hidden until scroll.js has placed everything */
+    .loading:not(.loader-out) .scene { visibility: hidden; }
+  </style>
+  <script>
+    // Hide the page behind the preloader until it has loaded and laid out (loader.js),
+    // then intro.js plays its entrance (skipped for reduced motion).
+    // If anything goes wrong, the page shows itself after a while anyway.
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('loading', 'loader-font');
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('reveal');
+      var done;
+      window.siteReady = new Promise(function (r) { done = r; });
+      window.siteReady.resolve = done;
+      setTimeout(function () {
+        root.classList.remove('loading', 'loader-font', 'reveal', 'reveal-go');
+        done();
+      }, 15000);
+    })();
   </script>
   <link rel="stylesheet" href="cards.css?v=96">
   <link rel="stylesheet" href="case.css?v=21">
@@ -64,6 +103,8 @@
   </script>
 </head>
 <body>
+  <div class="loader" id="loader" aria-hidden="true"><span class="loader__num" id="loader-num">01</span></div>
+  <script src="loader.js?v=1"></script>
   <main class="scene" id="scene">
     <div class="viewport">
       <div class="stage" id="stage">
@@ -354,7 +395,7 @@
 
         <footer class="item contacts" id="contacts">
           <p class="contacts__line">
-            <a href="https://t.me/alexiermakov" target="_blank" rel="me noopener">Telegram</a>, <a href="https://www.linkedin.com/in/alexiermakov/" target="_blank" rel="me noopener">LinkedIn</a>, <a href="https://behance.com/alexiermakov" target="_blank" rel="me noopener">Behance</a>, <a href="https://dribbble.com/alexiermakov" target="_blank" rel="me noopener">Dribbble</a>
+            <a href="https://t.me/alexiermakov" target="_blank" rel="me noopener">Telegram</a>, <a href="https://www.linkedin.com/in/alexiermakov/" target="_blank" rel="me noopener">LinkedIn</a>, <a href="https://behance.com/alexiermakov" target="_blank" rel="me noopener">Behance</a>, <a href="https://dribbble.com/alexiermakov" target="_blank" rel="me noopener">Dribbble</a>, <a href="https://t.me/ef3124" target="_blank" rel="noopener">Блог</a>
           </p>
           <div class="contacts__extra">
             <p>Для фриланс-проектов, консультаций<br>или сотрудничества:</p>
@@ -475,7 +516,7 @@
       a.textContent = e;
     });
   </script>
-  <script src="intro.js?v=1"></script>
+  <script src="intro.js?v=2"></script>
   <script src="case.js?v=18"></script>
   <script src="cards.js?v=30"></script>
   <script src="scroll.js?v=12"></script>

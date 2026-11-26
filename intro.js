@@ -78,7 +78,9 @@
     });
   }
 
-  // Line breaks depend on the web font, so wait for it (but not forever)
+  // Line breaks depend on the web font, so wait for it (but not forever),
+  // and start as the preloader (loader.js) lifts
   var ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-  Promise.race([ready, new Promise(function (r) { setTimeout(r, 1200); })]).then(play);
+  var font = Promise.race([ready, new Promise(function (r) { setTimeout(r, 1200); })]);
+  Promise.all([font, window.siteReady || Promise.resolve()]).then(play);
 })();
