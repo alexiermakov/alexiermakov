@@ -142,10 +142,9 @@
     var pick = function (arr) { return arr.length > hi + 1 ? lerp(arr[hi], arr[hi + 1], ht) : arr[arr.length - 1]; };
 
     place(intro, pick(k.intro.x), pick(k.intro.y), 1, pick(k.intro.o));
-    // Desktop 10: the photo and the links finally scroll away with everything else
-    var away = p > 8 ? Math.min(p - 8, 1) * 349 : 0;
-    place(avatar, pick(k.avatar.x), pick(k.avatar.y) - away);
-    place(contacts, pick(k.contacts.x), pick(k.contacts.y) - away);
+    // From frame 3 on, the photo and the links stay pinned to the top to the end
+    place(avatar, pick(k.avatar.x), pick(k.avatar.y));
+    place(contacts, pick(k.contacts.x), pick(k.contacts.y));
     cExtra.style.opacity = pick(k.extra);
     cExtra.style.pointerEvents = pick(k.extra) < 0.05 ? 'none' : '';
   }
