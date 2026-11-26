@@ -33,7 +33,18 @@
     fontsDone = true;
   }
 
-  window.addEventListener('load', function () { pageLoaded = true; });
+  // Once everything is in, decode the pictures too, so the big ones (iPad, photos)
+  // aren't decoded mid-scroll the first time they come into view
+  window.addEventListener('load', function () {
+    var jobs = [];
+    for (var i = 0; i < document.images.length; i++) {
+      var img = document.images[i];
+      if (img.loading !== 'lazy' && img.decode) jobs.push(img.decode().catch(function () {}));
+    }
+    var decoded = Promise.all(jobs);
+    var cap = new Promise(function (r) { setTimeout(r, 3000); });
+    Promise.race([decoded, cap]).then(function () { pageLoaded = true; });
+  });
   // A stuck request shouldn't keep the page hidden
   setTimeout(function () { pageLoaded = true; }, 10000);
 

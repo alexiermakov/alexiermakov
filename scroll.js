@@ -121,7 +121,8 @@
       intro:    { x: [left, left], y: [0, -420], o: [1, 0] },
       avatar:   { x: [left, left, 0.9167 * W - 5], y: [avatarY, 24, 24] },
       // Frame 2: under the photo; frame 3+: only the links line, top-left
-      contacts: { x: [left, left, 0.0833 * W + 53.5 - cLine.offsetWidth / 2], y: [contactsY1, 154, 0] },
+      // (centred on the design's spot, but never past the left edge on narrower screens)
+      contacts: { x: [left, left, Math.max(24, 0.0833 * W + 53.5 - cLine.offsetWidth / 2)], y: [contactsY1, 154, 0] },
       extra:    [1, 1, 0]
     };
   }
@@ -149,12 +150,21 @@
     cExtra.style.pointerEvents = pick(k.extra) < 0.05 ? 'none' : '';
   }
 
-  function tick() {
+  // Smoothing: 14% of the way per 120Hz frame, scaled by the real frame time so the
+  // scene follows the scroll equally fast on 60Hz screens and after a slow frame
+  var EASE = 0.14;
+  var EASE_FRAME = 1000 / 120;
+  var lastTick = 0;
+
+  function tick(now) {
+    var dt = lastTick ? Math.min(now - lastTick, 100) : EASE_FRAME;
+    lastTick = now;
     var diff = target - current;
-    current = REDUCED.matches || Math.abs(diff) < 0.0005 ? target : current + diff * 0.14;
+    var k = 1 - Math.pow(1 - EASE, dt / EASE_FRAME);
+    current = REDUCED.matches || Math.abs(diff) < 0.0005 ? target : current + diff * k;
     render(current);
     if (current !== target) requestAnimationFrame(tick);
-    else running = false;
+    else { running = false; lastTick = 0; }
   }
 
   function onScroll() {
@@ -163,6 +173,14 @@
       running = true;
       requestAnimationFrame(tick);
     }
+  }
+
+  // Pause the looping animations of cards that are out of view (.is-off in cards.css)
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { e.target.classList.toggle('is-off', !e.isIntersecting); });
+    }, { rootMargin: '200px 0px' });
+    items.forEach(function (it) { io.observe(it.el); });
   }
 
   // Reset only what this script sets (cards.js owns other inline styles, e.g. clip-path)
